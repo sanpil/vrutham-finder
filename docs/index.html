@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#214c43">
+  <meta name="description" content="Scan Malayalam verse, identify its poetic meter and compare nearby patterns.">
+  <title>Vrutham Finder · Malayalam meter analysis</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./finder.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="brand"><span class="monogram" lang="ml" aria-hidden="true">വൃ</span>Vrutham Finder</div>
+      <button class="quiet" type="button" id="open-guide">How to use <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 lang="ml">വൃത്തം കണ്ടെത്താം</h1>
+      <p>Find the meter of a Malayalam verse and see how its syllables fit the pattern.</p>
+    </div>
+    <div class="workspace">
+      <section class="editor panel" aria-labelledby="input-title">
+        <header class="panel-title"><h2 id="input-title">Verse input</h2>
+          <button id="example" type="button" class="quiet">Load example</button>
+        </header>
+        <form id="form">
+          <fieldset class="tabs">
+            <legend class="sr">Input mode</legend>
+            <label><input type="radio" name="mode" value="verse" checked><span>Verse</span></label>
+            <label><input type="radio" name="mode" value="pattern"><span>Pattern</span></label>
+            <label><input type="radio" name="mode" value="group"><span>Letter group</span></label>
+          </fieldset>
+          <label for="input" id="input-label">Malayalam verse</label>
+          <textarea id="input" rows="4" lang="ml" spellcheck="false" aria-describedby="input-hint">മലരേ മലരേ മലരേ മലരേ</textarea>
+          <p id="input-hint" class="hint">Enter one verse line per row, up to 26 syllables each.</p>
+          <div id="position-field" class="field" hidden>
+            <label for="position">Group position</label>
+            <select id="position"><option value="any">Anywhere</option><option value="start">Beginning</option><option value="end">Ending</option></select>
+          </div>
+          <details class="options" id="options">
+            <summary>Search options</summary>
+            <div class="options-body">
+              <div class="field"><label for="limit">Results per line</label>
+                <select id="limit"><option value="5">Up to 5</option><option value="10" selected>Up to 10</option><option value="25">Up to 25</option><option value="all">Show all</option><option value="custom">Custom limit</option></select>
+              </div>
+              <div class="field" id="custom-field" hidden><label for="custom-limit">Maximum results</label><input id="custom-limit" type="number" min="1" step="1" value="10"></div>
+              <div class="field" id="edits-field"><label for="edits">Maximum corrections</label><input type="number" id="edits" min="0" max="26" step="1" placeholder="Automatic"></div>
+              <label class="check" id="weak-field"><input type="checkbox" id="weak">Treat internal chillu as weak</label>
+              <label class="check" id="unmatched-field"><input type="checkbox" id="unmatched">Suggest corrections only for unmatched lines</label>
+            </div>
+          </details>
+          <div class="actions"><button type="submit" class="primary">Find meter <span aria-hidden="true">→</span></button><button type="button" id="clear" class="quiet">Clear</button></div>
+        </form>
+      </section>
+      <section class="results panel" aria-labelledby="result-title">
+        <header class="panel-title"><h2 id="result-title">Analysis</h2><button type="button" class="quiet" id="copy" disabled>Copy results</button></header>
+        <div id="results"><p class="empty">Enter a verse to see its meter and syllable pattern.</p></div>
+        <div id="status" role="status" class="sr"></div>
+      </section>
+    </div>
+    <footer class="foot"><span>Vrutham Finder</span><span><span class="legend-mark">v</span> Laghu · short <span class="legend-mark long">−</span> Guru · long</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to use Vrutham Finder</h2>
+    <p><strong>Verse.</strong> Paste one Malayalam verse line per row and select <strong>Find meter</strong>. The example line scans as four repetitions of <code>vv-</code>, the pattern for <span lang="ml">തോടകം</span>.</p>
+    <p><strong>Pattern.</strong> Enter <code>v</code> for a short syllable (laghu) and <code>-</code> for a long syllable (guru). Spaces and vertical bars can separate groups.</p>
+    <p><strong>Letter group.</strong> Enter a fragment in Malayalam to find its syllable pattern at the beginning, end or anywhere in a catalog entry. Positions start at 1.</p>
+    <p>The catalog contains 277 entries. Verse and pattern searches accept either weight on the final syllable and use the first matching entry in catalog order. Nearby meters show edits at positions in the input pattern.</p>
+    <form method="dialog"><button class="primary">Close guide</button></form>
+  </dialog>
+  <noscript>This meter finder needs JavaScript enabled in your browser.</noscript>
+</body>
+</html>
