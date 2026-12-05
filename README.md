@@ -1,6 +1,6 @@
 # Vrutham Finder
 
-A browser-based Malayalam poetry meter finder, ported from the supplied C# Windows Forms program. The catalog contains all 277 source entries in their original order. Verse analysis runs entirely in the browser.
+A browser-based Malayalam poetry meter finder.
 
 [Open Vrutham Finder](https://sanpil.github.io/vrutham-finder/)
 
@@ -13,15 +13,6 @@ Open `docs/index.html` in a modern browser. The page starts with **മലരേ 
 - **Letter group** finds a Malayalam fragment's pattern at the beginning, end or anywhere in a meter. Occurrences may overlap. The reported start and end positions are inclusive and begin at 1.
 
 Each line can contain up to 26 scanned syllables. Expand **Nearby meters** to inspect suggested insertions, deletions and replacements. Use **Copy results** to copy the full displayed analysis, including collapsed suggestions.
-
-## Publish on GitHub Pages
-
-1. Put the contents of this project on the repository's `main` branch. The `docs` folder belongs directly in the repository root.
-2. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
-3. Select **main** and **/docs**, then **Save**.
-4. Once deployment finishes, use **Visit site** in the Pages settings. Later commits to the published folder deploy automatically.
-
-GitHub hosts the HTML, CSS and JavaScript directly. All asset paths are relative, so the site also works under a repository subpath. [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Matching behavior
 
