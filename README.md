@@ -1,4 +1,4 @@
-# Vrutham Finder
+# Vrutha Vicharam (വൃത്തവിചാരം)
 
 A browser-based Malayalam poetry meter finder.
 
