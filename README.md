@@ -2,7 +2,7 @@
 
 A browser-based Malayalam poetry meter finder.
 
-[Open Vrutham Finder](https://sanpil.github.io/vrutham-finder/)
+[Open Vrutha Vicharam](https://sanpil.github.io/vrutham-finder/)
 
 ## Try a verse
 
