@@ -96,3 +96,12 @@ dialog p { margin: 14px 0; line-height: 1.65; }
   .options-body { grid-template-columns: 1fr; }
   .brand { font-size: 18px; }
 }
+
+:lang(ml) {
+  font-family: "Manjari", "Nirmala UI", sans-serif;
+}
+
+h1:lang(ml),
+.result-name:lang(ml) {
+  font-weight: 700;
+}
