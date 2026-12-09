@@ -6,7 +6,7 @@ A browser-based Malayalam poetry meter finder.
 
 ## Try a verse
 
-Open `docs/index.html` in a modern browser. The page starts with **മലരേ മലരേ മലരേ മലരേ**. Its 12 syllables scan as `vv- vv- vv- vv-`, matching **തോടകം**. Replace the example with your own verse and select **Find meter**.
+Open `https://sanpil.github.io/vrutham-finder/` in a modern browser. The page starts with **മലരേ മലരേ മലരേ മലരേ**. Its 12 syllables scan as `vv- vv- vv- vv-`, matching **തോടകം**. Replace the example with your own verse and select **Find meter**.
 
 - **Verse** scans one Malayalam line per row. **Search options** includes weak internal chillu, the number of results and a correction limit. A correction limit of zero shows the identification alone.
 - **Pattern** takes `v` (laghu) and `-` (guru). Spaces and vertical bars are optional separators.
