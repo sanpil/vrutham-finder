@@ -7,7 +7,7 @@
   --green: #214c43;
   --line: #d5dcd1;
   --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Nirmala UI", serif;
-  font-family: "Inter", "Segoe UI", "Nirmala UI", sans-serif;
+  font-family: "Inter", "Segoe UI", "Noto Serif Malayalam", sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
@@ -98,7 +98,7 @@ dialog p { margin: 14px 0; line-height: 1.65; }
 }
 
 :lang(ml) {
-  font-family: "Noto Serif Malayalam", "Nirmala UI", sans-serif;
+  font-family: "Noto Serif Malayalam", "Manjari", sans-serif;
 }
 
 h1:lang(ml),
