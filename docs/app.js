@@ -93,6 +93,8 @@
     const lines = ['Line ' + lineNumber + ' · ' + text];
     const meta = element('p', 'result-meta', 'Line ' + lineNumber);
     section.append(meta);
+    const verseEcho = element('p', 'verse-echo', text);
+    if (mode !== 'pattern') verseEcho.lang = 'ml';
     try {
       const pattern = mode === 'pattern' ? Vrutham.readPattern(text) : Vrutham.scan(text, options.weak);
       meta.textContent += ' · ' + pattern.length + (pattern.length === 1 ? ' syllable' : ' syllables');
@@ -101,7 +103,7 @@
       const title = meter?.name ?? (isGroup ? 'Letter-group search' : 'No matching meter');
       const name = element('h3', 'result-name', title);
       if (meter) name.lang = 'ml';
-      section.append(name, element('p', 'verse-echo', text), scansion(pattern));
+      section.append(name, verseEcho, scansion(pattern));
       lines.push(title, 'Pattern · ' + pattern + ' (' + pattern.length + ')');
       if (!isGroup && meter && meter.pattern !== pattern) {
         const note = 'Matched with a flexible final syllable.';
@@ -113,7 +115,7 @@
         renderList(section, Vrutham.nearby(pattern, options.edits), options, lines, false);
       }
     } catch (error) {
-      section.append(element('p', 'verse-echo', text), element('p', 'error', error.message));
+      section.append(verseEcho, element('p', 'error', error.message));
       lines.push(error.message);
     }
     return {section, text: lines.join('\n')};
