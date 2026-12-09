@@ -98,7 +98,7 @@ dialog p { margin: 14px 0; line-height: 1.65; }
 }
 
 :lang(ml) {
-  font-family: "Manjari", "Nirmala UI", sans-serif;
+  font-family: "Noto Serif Malayalam", "Nirmala UI", sans-serif;
 }
 
 h1:lang(ml),
