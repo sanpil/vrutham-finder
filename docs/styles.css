@@ -12,7 +12,9 @@
   background: var(--paper);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; 
+       font-family: 'Noto Serif Malayalam', serif;
+     }
 button, input, textarea, select { font: inherit; }
 button, summary, select { cursor: pointer; }
 button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible, textarea:focus-visible {
