@@ -6,8 +6,8 @@
   --muted: #52665d;
   --green: #214c43;
   --line: #d5dcd1;
-  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Nirmala UI", serif;
-  font-family: "Inter", "Segoe UI", "Nirmala UI", sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif Malayalam", serif;
+  font-family: "Inter", "Segoe UI", "Noto Serif Malayalam", sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
