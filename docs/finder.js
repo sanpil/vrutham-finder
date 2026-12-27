@@ -99,7 +99,7 @@ const Vrutham = (() => {
     return edits.reverse();
   }
 
-  function nearby(pattern, maxEdits = null) {
+  function nearby(name, pattern, maxEdits = null) {
     if (maxEdits === 0) return [];
     const limit = maxEdits ?? Math.ceil(pattern.length / 2);
     const lengthWindow = maxEdits > 2 ? 4 : 3;
