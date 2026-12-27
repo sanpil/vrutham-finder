@@ -112,7 +112,7 @@
       }
       if (isGroup) renderList(section, Vrutham.groups(pattern, options.position), options, lines, true);
       else if (!(meter && options.onlyUnmatched) && options.edits !== 0) {
-        renderList(section, Vrutham.nearby(pattern, options.edits), options, lines, false);
+        renderList(section, Vrutham.nearby(name, pattern, options.edits), options, lines, false);
       }
     } catch (error) {
       section.append(verseEcho, element('p', 'error', error.message));
