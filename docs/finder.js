@@ -111,7 +111,9 @@ const Vrutham = (() => {
       if (maxEdits === null && edits.length > limit) continue;
       const last = edits.at(-1);
       if (last?.op === 'replace' && last.position === pattern.length && last.from === 'v' && last.to === '-') edits.pop();
-      if (edits.length > 0 && edits.length <= limit) rows.push({meter, edits});
+      if (edits.length > 0 && edits.length <= limit && meter.name !== name) {
+        rows.push({ meter, edits });
+      }
     }
     return rows.sort((a, b) => a.edits.length - b.edits.length);
   }
