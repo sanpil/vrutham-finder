@@ -10,8 +10,9 @@ const scripts = ['catalog.js', 'finder.js'].map(file =>
 );
 const { finder, catalog } = vm.runInNewContext(scripts.join('\n') + '\n;({ finder: Vrutham, catalog: meterCatalog })');
 
-test('all 277 catalog entries retain valid patterns and syllable counts', () => {
-  assert.equal(catalog.length, 277);
+test('all 969 catalog entries retain valid patterns and syllable counts', () => {
+  assert.equal(catalog.length, 969);
+  assert.equal(new Set(catalog.map(row => row.name)).size, 285);
   for (const meter of catalog) {
     assert.match(meter.pattern, /^[v-]{1,26}$/);
     assert.equal(meter.pattern.length, meter.letters);
@@ -31,14 +32,18 @@ test('Malayalam scanning matches the original C# on signs, conjuncts and chillus
 
 test('pattern input supports spaces and group separators', () => {
   assert.equal(finder.readPattern('vv- || vv- vv- | vv-'), 'vv-vv-vv-vv-');
-  assert.equal(finder.identify('vv-vv-vv-vv-').name, 'തോടകം');
+  assert.deepEqual([...finder.identify('vv-vv-vv-vv-')], ['തോടകം']);
 });
 
 test('meter identification preserves the source catalog order and flexible final syllable', () => {
-  assert.equal(finder.identify('vv').name, 'ശിവം');
-  assert.equal(finder.identify('v-').name, 'ശിവം');
-  assert.equal(finder.identify('-').name, 'ഖഗ');
-  assert.equal(finder.identify('vv--'), undefined);
+  assert.deepEqual([...finder.identify('vv')], ['ശിവം']);
+  assert.deepEqual([...finder.identify('v-')], ['ശിവം']);
+  assert.deepEqual([...finder.identify('-')], ['ഖഗ', 'ശ്രീ']);
+  assert.deepEqual([...finder.identify('vv--')], []);
+  const names = ['വിദ്യുന്മാല', 'മവിപുല (വിഷമപാദം)', 'അനുഷ്ടുപ്പ് (വിഷമപാദം)'];
+  assert.deepEqual([...finder.identify('--------')], names);
+  assert.deepEqual([...finder.identify('-------v')], names);
+  assert.equal(finder.identify('----v---').length, 10);
 });
 
 test('letter-group search includes overlapping occurrences and uses one-based positions', () => {
@@ -57,6 +62,34 @@ test('nearby meters carry ordered edits and respect an explicit zero or positive
   assert.equal(match.edits[0].to, '-');
   assert.ok(nearby.every(row => row.edits.length === 1));
   assert.equal(finder.nearby('vv--', 0).length, 0);
+});
+
+test('nearby meters exclude matched names and retain only the best variant per name', () => {
+  for (const [input, expectedCount] of [['--------', 45], ['----v---', 43], ['----v-v-', 61], ['vv--', 7]]) {
+    const matches = finder.identify(input);
+    const suggestions = finder.nearby(input);
+    const names = suggestions.map(row => row.meter.name);
+    assert.equal(suggestions.length, expectedCount, input);
+    assert.equal(new Set(names).size, names.length);
+    assert.ok(names.every(name => !matches.includes(name)));
+    assert.deepEqual(suggestions, finder.nearby(input, null, matches));
+  }
+});
+
+test('a later variant can win on distance and the original order breaks ties', () => {
+  const best = finder.nearby('--------').find(row => row.meter.name === 'ഭവിപുല (സമപാദം)');
+  assert.equal(best.meter.pattern, '----v---');
+  assert.equal(best.edits.length, 1);
+  const tied = finder.nearby('vv-vv-vv').find(row => row.meter.name === 'വക്ത്രം');
+  assert.equal(tied.meter.pattern, 'vv-vv---');
+  assert.equal(tied.edits.length, 1);
+});
+
+test('the additional rule for even Anushtup lines excludes the two disallowed openings', () => {
+  const even = 'അനുഷ്ടുപ്പ് (സമപാദം)';
+  assert.ok(finder.identify('----v-v-').includes(even));
+  assert.ok(!finder.identify('--v-v-v-').includes(even));
+  assert.ok(!finder.identify('v-v-v-v-').includes(even));
 });
 
 test('malformed input returns a validation error, including isolated vowel signs and viramas', () => {

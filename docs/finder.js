@@ -44,9 +44,15 @@ const Vrutham = (() => {
   }
 
   function identify(pattern) {
-    // The original checks the literal and alternate ending for each catalog row.
+    // Either final weight is valid. Set keeps the first occurrence of each name.
     const stem = pattern.slice(0, -1);
-    return meterCatalog.find(meter => meter.letters === pattern.length && meter.pattern.startsWith(stem));
+    const names = new Set();
+    for (const meter of meterCatalog) {
+      if (meter.letters === pattern.length && meter.pattern.startsWith(stem)) {
+        names.add(meter.name);
+      }
+    }
+    return [...names];
   }
 
   function groups(pattern, position = 'any') {
@@ -99,23 +105,32 @@ const Vrutham = (() => {
     return edits.reverse();
   }
 
-  function nearby(name, pattern, maxEdits = null) {
+  function nearby(pattern, maxEdits = null, matches = identify(pattern)) {
     if (maxEdits === 0) return [];
     const limit = maxEdits ?? Math.ceil(pattern.length / 2);
     const lengthWindow = maxEdits > 2 ? 4 : 3;
+    const excluded = new Set(matches);
     const rows = [];
     for (const meter of meterCatalog) {
+      if (excluded.has(meter.name)) continue;
       if (Math.abs(pattern.length - meter.letters) > lengthWindow) continue;
       const edits = editsBetween(pattern, meter.pattern);
       // The original automatic threshold is applied before the free final laghu.
       if (maxEdits === null && edits.length > limit) continue;
       const last = edits.at(-1);
       if (last?.op === 'replace' && last.position === pattern.length && last.from === 'v' && last.to === '-') edits.pop();
-      if (edits.length > 0 && edits.length <= limit && meter.name !== name) {
+      if (edits.length > 0 && edits.length <= limit) {
         rows.push({ meter, edits });
       }
     }
-    return rows.sort((a, b) => a.edits.length - b.edits.length);
+    // Stable sorting breaks ties in catalog order, including ties between variants.
+    rows.sort((a, b) => a.edits.length - b.edits.length);
+    const seen = new Set();
+    return rows.filter(({meter}) => {
+      if (seen.has(meter.name)) return false;
+      seen.add(meter.name);
+      return true;
+    });
   }
 
   return Object.freeze({readPattern, scan, identify, groups, nearby});

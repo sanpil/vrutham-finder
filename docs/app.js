@@ -99,20 +99,23 @@
       const pattern = mode === 'pattern' ? Vrutham.readPattern(text) : Vrutham.scan(text, options.weak);
       meta.textContent += ' · ' + pattern.length + (pattern.length === 1 ? ' syllable' : ' syllables');
       const isGroup = mode === 'group';
-      const meter = isGroup ? meterCatalog.find(row => row.pattern === pattern) : Vrutham.identify(pattern);
-      const title = meter?.name ?? (isGroup ? 'Letter-group search' : 'No matching meter');
+      const literal = meterCatalog.find(row => row.pattern === pattern);
+      const matches = isGroup ? [] : Vrutham.identify(pattern);
+      const title = isGroup
+        ? literal?.name ?? 'Letter-group search'
+        : matches.join(', ') || 'No matching meter';
       const name = element('h3', 'result-name', title);
-      if (meter) name.lang = 'ml';
+      if (literal || matches.length) name.lang = 'ml';
       section.append(name, verseEcho, scansion(pattern));
       lines.push(title, 'Pattern · ' + pattern + ' (' + pattern.length + ')');
-      if (!isGroup && meter && meter.pattern !== pattern) {
+      if (matches.length && !literal) {
         const note = 'Matched with a flexible final syllable.';
         section.append(element('p', 'hint', note));
         lines.push(note);
       }
       if (isGroup) renderList(section, Vrutham.groups(pattern, options.position), options, lines, true);
-      else if (!(meter && options.onlyUnmatched) && options.edits !== 0) {
-        renderList(section, Vrutham.nearby(name, pattern, options.edits), options, lines, false);
+      else if (!(matches.length && options.onlyUnmatched) && options.edits !== 0) {
+        renderList(section, Vrutham.nearby(pattern, options.edits, matches), options, lines, false);
       }
     } catch (error) {
       section.append(verseEcho, element('p', 'error', error.message));
