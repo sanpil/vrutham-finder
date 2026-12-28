@@ -93,7 +93,7 @@ const meterCatalog = [
     {"name":"രമണം","pattern":"vvvvvvvvvv-","letters":11},
     {"name":"വസന്തമാലിക (L: 1, 3)","pattern":"vv-vv-v-v--","letters":11},
     {"name":"വാതോർമ്മി","pattern":"----vv--v--","letters":11},
-    {"name":"വിയോഗിനി (L: 1, 3)","pattern":"vv--vv-v-v-","letters":11},
+    {"name":"വിയോഗിനി (L: 2, 4)","pattern":"vv--vv-v-v-","letters":11},
     {"name":"വൃത്ത","pattern":"vvvvvvvv---","letters":11},
     {"name":"വേഗവതി (L: 1, 3)","pattern":"-vv-vv-vv--","letters":11},
     {"name":"ശാലിനി","pattern":"-----v--v--","letters":11},
