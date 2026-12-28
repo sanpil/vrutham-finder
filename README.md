@@ -16,11 +16,15 @@ Each line can contain up to 26 scanned syllables. Expand **Nearby meters** to in
 
 ## Matching behavior
 
-The identification pass treats the final syllable as flexible and returns the first eligible meter in source order. For example, the one-syllable patterns `v` and `-` both identify as **ഖഗ** under the supplied rule. Group search uses the literal pattern. The catalog retains entries that share a pattern.
+Verse and pattern searches accept either weight on the final syllable and show each matching name once in catalog order. For example, `--------` matches **വിദ്യുന്മാല**, **മവിപുല (വിഷമപാദം)** and **അനുഷ്ടുപ്പ് (വിഷമപാദം)**. Letter-group search uses literal patterns and includes overlapping occurrences.
 
 Nearby meters are ranked by edit distance. Automatic mode considers catalog lengths within three syllables and uses half the line length, rounded up, as its initial edit limit. An explicit limit above two widens the length window to four syllables. As in the source, a trailing change from laghu to guru is free in a suggested correction.
 
-The browser version normalizes Malayalam text to NFC, rejects malformed or unsupported input per line, and honors an explicit correction limit. The initial display shows up to ten suggestions per line. Choose **Show all** or enter a custom limit in **Search options**.
+The app skips all variants of matched names. For each remaining name it shows the variant with the fewest corrections, using the first in catalog order to break ties. The default limit of five suggestions per line applies after this selection. Choose **Show all** or enter a custom limit in **Search options**.
+
+The browser normalizes Malayalam text to NFC, rejects malformed or unsupported input per line, and honors an explicit correction limit.
+
+The catalog stores 277 individual entries and 19 regular-expression rules for eight-syllable families. The browser expands those rules once at startup into 692 entries, giving 969 entries in the original C# order.
 
 ## Run the tests
 
