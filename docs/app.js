@@ -105,7 +105,7 @@
       if (meter) name.lang = 'ml';
       section.append(name, verseEcho, scansion(pattern));
       lines.push(title, 'Pattern · ' + pattern + ' (' + pattern.length + ')');
-      if (!isGroup && meter && meter.pattern !== pattern) {
+      if (!isGroup && meter && !isMeterMatch(meter, pattern) {
         const note = 'Matched with a flexible final syllable.';
         section.append(element('p', 'hint', note));
         lines.push(note);
@@ -121,6 +121,13 @@
     return {section, text: lines.join('\n')};
   }
 
+function isMeterMatch(meter, actualPattern) {
+    if (meter.pattern instanceof RegExp) {
+        return meter.pattern.test(actualPattern);
+    }
+    return meter.pattern === actualPattern;
+}  
+  
   function resetResults(message) {
     results.replaceChildren(element('p', 'empty', message));
     copyText = '';
